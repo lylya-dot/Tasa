@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartu Amplop Interaktif</title>
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f7f3e9;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+}
+
+.envelope-container {
+    position: relative;
+    width: 300px;
+    max-width: 90vw;
+    aspect-ratio: 3/2;
+    margin-bottom: 20px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff9f6e;
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    transform-origin: top;
+    transition: transform 0.6s;
+    z-index: 2;
+}
+
+.bottom {
+    width: 100%;
+    height: 100%;
+    background: #ffb88c;
+    border-radius: 8px;
+    position: absolute;
+    z-index: 1;
+}
+
+.card {
+    position: absolute;
+    width: 85%;
+    height: 70%;
+    top: 40%;
+    left: 7.5%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    font-size: clamp(14px, 4vw, 18px);
+    transform: translateY(60%);
+    transition: transform 0.6s;
+    z-index: 0;
+}
+
+/* Kelas saat terbuka */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .card {
+    transform: translateY(0);
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: #ff9f6e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #ff7b4a;
+}
+</style>
+</head>
+<body>
+
+<div class="envelope-container">
+    <div class="envelope" id="envelope">
+        <div class="bottom"></div>
+        <div class="flap"></div>
+        <div class="card">
+            🎉 Selamat! Semoga harimu menyenangkan 🎉
+        </div>
+    </div>
+</div>
+
+<div>
+    <button id="openBtn">Open</button>
+    <button id="closeBtn">Close</button>
+</div>
+
+<script>
+const envelope = document.getElementById('envelope');
+const openBtn = document.getElementById('openBtn');
+const closeBtn = document.getElementById('closeBtn');
+
+openBtn.addEventListener('click', () => {
+    envelope.classList.add('open');
+});
+
+closeBtn.addEventListener('click', () => {
+    envelope.classList.remove('open');
+});
+</script>
+
+</body>
+</html>
